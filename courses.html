@@ -1,0 +1,44 @@
+{%extends 'base.html'%}
+
+{%block head%}
+<title>Cources</title>
+
+{%endblock%}
+
+
+
+{%block body%}
+<h1>Course List</h1>
+<table id = "all-courses">
+{%if courses | length >0%}
+    <tr>
+        <th>SNo</th>
+        <th>Course Code</th>
+        <th>Course Name</th>
+        <th>Course Description</th>
+        <th>Actions</th>
+    </tr>
+    <tr>
+        {% for course in courses %}
+        <td>{{course.course_id}}</td>
+        <td><a href="/course/{{course.course_id}}">{{course.course_code}}</a></td>
+        <td>{{course.course_name}}</td>
+        <td>{{course.course_description}}</td>
+        <td>
+            <a href="/course/{{course.course_id}}/update">Update</a>
+            <a href="/course/{{course.course_id}}/delete">Delete</a>
+        </td>
+    </tr>
+
+{%endfor%}
+</table>
+<a href="/course/create">Add courses</a>
+{%else%}
+<h3>No courses found!! Add courses now</h3>
+<a href="/course/create">Add courses</a>
+{%endif%}
+<br>
+<br>
+<a href="/">Go to Students</a>
+
+{%endblock%}
